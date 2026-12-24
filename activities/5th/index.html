@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/tt/reset.css">
+    <link rel="stylesheet" href="/tt/style.css">
+    <script type="module" src="/tt/script.js"></script>
+    <title>5. 미디어쿼리</title>
+
+    <style>
+        /* 기본: 박스는 전부 ?, 링크는 숨김 */
+
+        #boxes{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 24px 0;
+            text-align: center;
+        }
+
+        .box{
+            width: 88px;
+            margin: 0 auto 16px;
+            border: 1px solid;
+            font-size: 52px;
+            line-height: 88px;
+        }
+
+        .box::before{
+            content: "?";
+        }
+
+        .hint{
+            padding: 0 4px;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        #links{
+            display: none;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* 조건 1: 화면이 가로일 때 */
+
+        @media (orientation: landscape){
+            #landscape{
+                background-color: lime;
+                color: black;
+            }
+            #landscape::before{
+                content: "!";
+            }
+        }
+
+        /* 조건 2: 기기가 다크 모드일 때 */
+
+        @media (prefers-color-scheme: dark){
+            #dark{
+                background-color: lime;
+                color: black;
+            }
+            #dark::before{
+                content: "!";
+            }
+
+            body, main, header, footer, a{
+                background-color: black;
+                color: white;
+            }
+            header, .box, .footer-nav{
+                border-color: white;
+            }
+        }
+
+        /* 조건 3: 기기의 동작 줄이기가 켜졌을 때 */
+
+        @media (prefers-reduced-motion: reduce){
+            #reduce{
+                background-color: lime;
+                color: black;
+            }
+            #reduce::before{
+                content: "!";
+            }
+        }
+
+        /* 셋 다 맞을 때만 링크가 보임 */
+
+        @media (orientation: landscape) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce){
+            #links{
+                display: block;
+            }
+        }
+
+        /* 동작 줄이기가 꺼져 있을 때만 박스가 움직임 */
+
+        @media (prefers-reduced-motion: no-preference){
+            .box{
+                animation: bounce 0.6s infinite alternate ease-in-out;
+            }
+        }
+
+        @keyframes bounce{
+            to{
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/tt">
+            <h1 data-torph-title="table/table">t/t</h1>
+        </a>
+    </header>
+    <main>
+        <ul id="boxes">
+            <li>
+                <div class="box" id="landscape"></div>
+                <p class="hint">화면을 가로로</p>
+            </li>
+            <li>
+                <div class="box" id="dark"></div>
+                <p class="hint">기기를 다크 모드로</p>
+            </li>
+            <li>
+                <div class="box" id="reduce"></div>
+                <p class="hint">기기의 동작 줄이기 켜기</p>
+            </li>
+        </ul>
+
+        <ul id="links">
+            <li><a href="https://eeanzn.github.io/mediaquary/" target="_blank">이현준의 media quary</a></li>
+            <li><a href="https://hyuk.xyz/mediaquery/" target="_blank">장혁의 @media</a> (폰에서)</li>
+            <li><a href="https://yonggijeong.com/individual/mediaprint/index.html" target="_blank">정용기의 @media print</a></li>
+        </ul>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <h6 class="footer-title" data-torph-title="table/table">
+                t/t
+            </h6>
+        </div>
+        <div class="footer-nav-content">
+            <div class="footer-nav-content-item">
+                <span class="footer-copyright">© 2026 t/t. All rights reserved.</span>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="/tt">Home</a></li>
+                        <li><a href="https://www.instagram.com/t_t_study/" target="_blank">Instagram</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
