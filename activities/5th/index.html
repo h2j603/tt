@@ -11,7 +11,16 @@
     <style>
         /* 기본: 박스는 전부 ?, 링크는 숨김 */
 
+        /* 위아래 칸(1fr)이 같은 높이라 가운데 줄의 박스가 화면 중앙에 옴. 90px = 헤더 높이 45px의 두 배 */
+        main{
+            display: grid;
+            grid-template-rows: 1fr auto 1fr;
+            min-height: calc(100svh - 90px);
+            padding: 0;
+        }
+
         #hints{
+            align-self: end;
             width: max-content;
             margin: 0 auto;
             line-height: 1.4;
@@ -20,6 +29,7 @@
         #boxes{
             display: grid;
             grid-template-columns: repeat(3, 1fr);
+            width: 100%;
             max-width: 720px;
             margin: 0 auto;
             padding: 20px 0;
