@@ -11,18 +11,24 @@
     <style>
         /* 기본: 박스는 전부 ?, 링크는 숨김 */
 
+        #hints{
+            width: max-content;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
         #boxes{
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             max-width: 720px;
             margin: 0 auto;
-            padding: 24px 0;
+            padding: 20px 0;
             text-align: center;
         }
 
         .box{
             width: 88px;
-            margin: 0 auto 16px;
+            margin: 0 auto;
             border: 1px solid;
             font-size: 52px;
             line-height: 88px;
@@ -32,16 +38,10 @@
             content: "?";
         }
 
-        .hint{
-            padding: 0 4px;
-            font-size: 16px;
-            line-height: 1.4;
-        }
-
         #links{
             display: none;
             text-align: center;
-            line-height: 1.8;
+            line-height: 1.6;
         }
 
         /* 조건 1: 화면이 가로일 때 */
@@ -118,25 +118,22 @@
         </a>
     </header>
     <main>
+        <ul id="hints">
+            <li>① 화면을 가로로</li>
+            <li>② 기기를 다크 모드로</li>
+            <li>③ 기기의 동작 줄이기 켜기</li>
+        </ul>
+
         <ul id="boxes">
-            <li>
-                <div class="box" id="landscape"></div>
-                <p class="hint">화면을 가로로</p>
-            </li>
-            <li>
-                <div class="box" id="dark"></div>
-                <p class="hint">기기를 다크 모드로</p>
-            </li>
-            <li>
-                <div class="box" id="reduce"></div>
-                <p class="hint">기기의 동작 줄이기 켜기</p>
-            </li>
+            <li class="box" id="landscape"></li>
+            <li class="box" id="dark"></li>
+            <li class="box" id="reduce"></li>
         </ul>
 
         <ul id="links">
-            <li><a href="https://eeanzn.github.io/mediaquary/" target="_blank">이현준의 media quary</a></li>
-            <li><a href="https://hyuk.xyz/mediaquery/" target="_blank">장혁의 @media</a> (폰에서)</li>
-            <li><a href="https://yonggijeong.com/individual/mediaprint/index.html" target="_blank">정용기의 @media print</a></li>
+            <li><a href="https://hyuk.xyz/mediaquery/" target="_blank">장혁의 미디어쿼리</a></li>
+            <li><a href="https://eeanzn.github.io/mediaquary/" target="_blank">이현준의 미디어쿼리</a></li>
+            <li><a href="https://yonggijeong.com/individual/mediaprint/index.html" target="_blank">정용기의 미디어쿼리</a></li>
         </ul>
     </main>
     <footer>
