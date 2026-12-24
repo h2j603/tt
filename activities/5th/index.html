@@ -64,6 +64,10 @@
             #landscape::before{
                 content: "!";
             }
+            #hint-landscape{
+                text-decoration: underline;
+                text-underline-offset: 2px;
+            }
         }
 
         /* 조건 2: 기기가 다크 모드일 때 */
@@ -75,6 +79,10 @@
             }
             #dark::before{
                 content: "!";
+            }
+            #hint-dark{
+                text-decoration: underline;
+                text-underline-offset: 2px;
             }
 
             body, main, header, footer, a{
@@ -95,6 +103,10 @@
             }
             #reduce::before{
                 content: "!";
+            }
+            #hint-reduce{
+                text-decoration: underline;
+                text-underline-offset: 2px;
             }
         }
 
@@ -129,9 +141,9 @@
     </header>
     <main>
         <ul id="hints">
-            <li>① 화면을 가로로</li>
-            <li>② 기기를 다크 모드로</li>
-            <li>③ 기기의 동작 줄이기 켜기</li>
+            <li id="hint-landscape">① 화면을 가로로</li>
+            <li id="hint-dark">② 기기를 다크 모드로</li>
+            <li id="hint-reduce">③ 기기의 동작 줄이기 켜기</li>
         </ul>
 
         <ul id="boxes">
