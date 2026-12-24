@@ -9,127 +9,79 @@
     <title>5. 미디어쿼리</title>
 
     <style>
-        /* 기본: 박스는 전부 ?, 링크는 숨김 */
-
-        /* 위아래 칸(1fr)이 같은 높이라 가운데 줄의 박스가 화면 중앙에 옴. 90px = 헤더 높이 45px의 두 배 */
+        /* 배치: 조건 / 박스 / 링크 세 줄. 위아래 줄 높이가 같아서 박스가 화면 중앙에 온다 */
         main{
             display: grid;
             grid-template-rows: 1fr auto 1fr;
-            min-height: calc(100svh - 90px);
+            min-height: calc(100svh - 90px); /* 헤더 45px의 두 배를 뺀다 */
             padding: 0;
+            text-align: center;
         }
 
         #hints{
             align-self: end;
-            text-align: center;
             font-size: 16px;
             line-height: 1.4;
         }
 
         #boxes{
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            display: flex;
+            justify-content: space-around;
             width: 100%;
             max-width: 720px;
-            margin: 0 auto;
-            padding: 20px 0;
-            text-align: center;
+            margin: 20px auto;
         }
 
         .box{
             width: 88px;
-            margin: 0 auto;
             border: 1px solid;
             font-size: 52px;
             line-height: 88px;
         }
 
-        .box::before{
-            content: "?";
-        }
+        .box::before{ content: "?"; }
 
         #links{
             display: none;
-            text-align: center;
             line-height: 1.6;
         }
 
-        /* 조건 1: 화면이 가로일 때 */
-
+        /* ① 화면이 가로일 때 */
         @media (orientation: landscape){
-            #landscape{
-                background-color: lime;
-                color: black;
-            }
-            #landscape::before{
-                content: "!";
-            }
-            #hint-landscape{
-                text-decoration: underline;
-                text-underline-offset: 2px;
-            }
+            #box1{ background-color: lime; color: black; }
+            #box1::before{ content: "!"; }
+            #hint1{ text-decoration: underline; }
         }
 
-        /* 조건 2: 기기가 다크 모드일 때 */
-
+        /* ② 다크 모드일 때 */
         @media (prefers-color-scheme: dark){
-            #dark{
-                background-color: lime;
-                color: black;
-            }
-            #dark::before{
-                content: "!";
-            }
-            #hint-dark{
-                text-decoration: underline;
-                text-underline-offset: 2px;
-            }
+            body, main, a{ background-color: black; color: white; }
+            header, .box, .footer-nav{ border-color: white; }
 
-            body, main, header, footer, a{
-                background-color: black;
-                color: white;
-            }
-            header, .box, .footer-nav{
-                border-color: white;
-            }
+            #box2{ background-color: lime; color: black; }
+            #box2::before{ content: "!"; }
+            #hint2{ text-decoration: underline; }
         }
 
-        /* 조건 3: 기기의 동작 줄이기가 켜졌을 때 */
-
+        /* ③ 동작 줄이기가 켜졌을 때 */
         @media (prefers-reduced-motion: reduce){
-            #reduce{
-                background-color: lime;
-                color: black;
-            }
-            #reduce::before{
-                content: "!";
-            }
-            #hint-reduce{
-                text-decoration: underline;
-                text-underline-offset: 2px;
-            }
+            #box3{ background-color: lime; color: black; }
+            #box3::before{ content: "!"; }
+            #hint3{ text-decoration: underline; }
         }
 
-        /* 셋 다 맞을 때만 링크가 보임 */
-
+        /* ①②③이 모두 맞을 때 */
         @media (orientation: landscape) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce){
-            #links{
-                display: block;
-            }
+            #links{ display: block; }
         }
 
-        /* 동작 줄이기가 꺼져 있을 때만 박스가 움직임 */
-
+        /* 동작 줄이기가 꺼져 있을 때 */
         @media (prefers-reduced-motion: no-preference){
-            .box{
-                animation: bounce 0.6s infinite alternate ease-in-out;
-            }
+            .box{ animation: bounce 0.6s infinite alternate ease-in-out; }
         }
 
         @keyframes bounce{
-            to{
-                transform: translateY(-10px);
-            }
+            to{ transform: translateY(-10px); }
         }
     </style>
 </head>
@@ -141,15 +93,15 @@
     </header>
     <main>
         <ul id="hints">
-            <li id="hint-landscape">① 화면을 가로로</li>
-            <li id="hint-dark">② 기기를 다크 모드로</li>
-            <li id="hint-reduce">③ 기기의 동작 줄이기 켜기</li>
+            <li id="hint1">① 화면을 가로로</li>
+            <li id="hint2">② 기기를 다크 모드로</li>
+            <li id="hint3">③ 기기의 동작 줄이기 켜기</li>
         </ul>
 
         <ul id="boxes">
-            <li class="box" id="landscape"></li>
-            <li class="box" id="dark"></li>
-            <li class="box" id="reduce"></li>
+            <li class="box" id="box1"></li>
+            <li class="box" id="box2"></li>
+            <li class="box" id="box3"></li>
         </ul>
 
         <ul id="links">
